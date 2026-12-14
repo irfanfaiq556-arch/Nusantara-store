@@ -1,0 +1,448 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nusantara Store - Belanja Produk Lokal Berkualitas</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+<body class="bg-gray-50 text-gray-800">
+
+    <!-- Navbar -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center space-x-2">
+                    <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold">
+                        N
+                    </div>
+                    <span class="text-xl font-bold text-gray-900">Nusantara<span class="text-emerald-600">Store</span></span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8">
+                    <a href="#beranda" class="text-gray-600 hover:text-emerald-600 font-medium transition">Beranda</a>
+                    <a href="#produk" class="text-gray-600 hover:text-emerald-600 font-medium transition">Katalog Produk</a>
+                    <a href="#keunggulan" class="text-gray-600 hover:text-emerald-600 font-medium transition">Keunggulan</a>
+                    <a href="#kontak" class="text-gray-600 hover:text-emerald-600 font-medium transition">Kontak</a>
+                </div>
+
+                <div class="flex items-center space-x-4">
+                    <button onclick="toggleCart()" class="relative p-2 text-gray-600 hover:text-emerald-600 transition">
+                        <i class="fas fa-shopping-cart text-xl"></i>
+                        <span id="cart-count" class="absolute -top-1 -right-1 bg-emerald-600 text-white text-xs font-bold rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="bg-gradient-to-br from-emerald-50 via-white to-teal-50 py-16 md:py-24">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 items-center">
+                <div>
+                    <span class="inline-block py-1 px-3 rounded-full bg-emerald-100 text-emerald-700 text-sm font-semibold mb-4">
+                        ✨ Koleksi Terbaru 2026
+                    </span>
+                    <h1 class="text-4xl md:text-5xl font-bold text-gray-900 leading-tight mb-6">
+                        Temukan Produk Pilihan Terbaik untuk Gaya Hidup Anda
+                    </h1>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Kualitas premium, harga bersahabat, dan pengiriman cepat ke seluruh Indonesia. Belanja mudah langsung dari rumah Anda.
+                    </p>
+                    <div class="flex flex-wrap gap-4">
+                        <a href="#produk" class="bg-emerald-600 hover:bg-emerald-700 text-white font-semibold px-8 py-3.5 rounded-xl shadow-lg shadow-emerald-600/20 transition">
+                            Belanja Sekarang
+                        </a>
+                        <a href="#keunggulan" class="bg-white hover:bg-gray-50 text-gray-700 border border-gray-200 font-semibold px-8 py-3.5 rounded-xl transition">
+                            Pelajari Lebih Lanjut
+                        </a>
+                    </div>
+                </div>
+                <div class="relative">
+                    <div class="aspect-square rounded-3xl overflow-hidden shadow-2xl bg-emerald-100 flex items-center justify-center">
+                        <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80" alt="Produk Unggulan" class="w-full h-full object-cover">
+                    </div>
+                    <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-100 flex items-center space-x-3">
+                        <div class="w-12 h-12 bg-amber-100 text-amber-600 rounded-xl flex items-center justify-center text-xl">
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <div>
+                            <p class="font-bold text-gray-900">4.9 / 5.0</p>
+                            <p class="text-xs text-gray-500">Dari 2.500+ Ulasan Pelanggan</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Filter & Katalog Produk -->
+    <section id="produk" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex flex-col md:flex-row md:items-center justify-between mb-10 gap-4">
+            <div>
+                <h2 class="text-3xl font-bold text-gray-900">Katalog Produk</h2>
+                <p class="text-gray-500 mt-1">Pilih produk favorit Anda dan masukkan ke keranjang</p>
+            </div>
+            
+            <!-- Filter Kategori -->
+            <div class="flex flex-wrap gap-2" id="category-filters">
+                <button onclick="filterProducts('Semua')" class="filter-btn active px-4 py-2 rounded-lg text-sm font-semibold bg-emerald-600 text-white transition">Semua</button>
+                <button onclick="filterProducts('Elektronik')" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 transition">Elektronik</button>
+                <button onclick="filterProducts('Fashion')" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 transition">Fashion</button>
+                <button onclick="filterProducts('Aksesoris')" class="filter-btn px-4 py-2 rounded-lg text-sm font-semibold bg-white text-gray-600 border border-gray-200 hover:bg-gray-50 transition">Aksesoris</button>
+            </div>
+        </div>
+
+        <!-- Grid Produk -->
+        <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Produk di-render oleh JavaScript -->
+        </div>
+    </section>
+
+    <!-- Keunggulan -->
+    <section id="keunggulan" class="bg-white py-16 border-y border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12">
+                <h2 class="text-3xl font-bold text-gray-900">Mengapa Belanja di Sini?</h2>
+                <p class="text-gray-500 mt-2">Komitmen kami untuk memberikan pengalaman belanja online terbaik dan terpercaya.</p>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-truck-fast"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Pengiriman Cepat</h3>
+                    <p class="text-gray-600 text-sm">Pesanan diproses di hari yang sama dengan dukungan berbagai ekspedisi terpercaya.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fas fa-shield-halved"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Garansi Original 100%</h3>
+                    <p class="text-gray-600 text-sm">Semua barang melewati tahap quality control ketat dan bergaransi resmi.</p>
+                </div>
+                <div class="p-6 rounded-2xl bg-gray-50 border border-gray-100 text-center">
+                    <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center text-2xl mx-auto mb-4">
+                        <i class="fab fa-whatsapp"></i>
+                    </div>
+                    <h3 class="text-lg font-bold text-gray-900 mb-2">Checkout Praktis via WA</h3>
+                    <p class="text-gray-600 text-sm">Konfirmasi pesanan dan konsultasi langsung dengan admin kami lewat WhatsApp.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak" class="bg-gray-900 text-gray-300 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8 pb-8 border-b border-gray-800">
+                <div>
+                    <div class="flex items-center space-x-2 mb-4">
+                        <div class="w-8 h-8 bg-emerald-600 rounded-lg flex items-center justify-center text-white font-bold">N</div>
+                        <span class="text-xl font-bold text-white">Nusantara<span class="text-emerald-500">Store</span></span>
+                    </div>
+                    <p class="text-sm text-gray-400">Toko online terpercaya yang menyediakan berbagai kebutuhan harian dengan kualitas terbaik.</p>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Tautan Cepat</h4>
+                    <ul class="space-y-2 text-sm">
+                        <li><a href="#beranda" class="hover:text-emerald-400 transition">Beranda</a></li>
+                        <li><a href="#produk" class="hover:text-emerald-400 transition">Katalog Produk</a></li>
+                        <li><a href="#keunggulan" class="hover:text-emerald-400 transition">Keunggulan Kami</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="text-white font-semibold mb-4">Hubungi Kami</h4>
+                    <ul class="space-y-2 text-sm text-gray-400">
+                        <li><i class="fas fa-location-dot mr-2 text-emerald-500"></i> Jl. Margonda Raya No. 100, Depok</li>
+                        <li><i class="fas fa-phone mr-2 text-emerald-500"></i> +62 812-3456-7890</li>
+                        <li><i class="fas fa-envelope mr-2 text-emerald-500"></i> halo@nusantarastore.id</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="pt-8 text-center text-sm text-gray-500">
+                &copy; 2026 NusantaraStore. Hak Cipta Dilindungi.
+            </div>
+        </div>
+    </footer>
+
+    <!-- Modal / Sidebar Keranjang Belanja -->
+    <div id="cart-modal" class="fixed inset-0 bg-black/50 z-50 hidden justify-end">
+        <div class="bg-white w-full max-w-md h-full flex flex-col shadow-2xl">
+            <div class="p-6 border-b border-gray-100 flex justify-between items-center">
+                <h3 class="text-xl font-bold text-gray-900">Keranjang Belanja</h3>
+                <button onclick="toggleCart()" class="text-gray-400 hover:text-gray-600 text-xl">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+                <!-- Item keranjang dirender di sini -->
+            </div>
+
+            <div class="p-6 border-t border-gray-100 bg-gray-50">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="text-gray-600 font-medium">Total Pembayaran</span>
+                    <span id="cart-total" class="text-xl font-bold text-emerald-600">Rp 0</span>
+                </div>
+                <button onclick="checkoutWhatsApp()" class="w-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold py-3.5 rounded-xl flex items-center justify-center space-x-2 transition">
+                    <i class="fab fa-whatsapp text-xl"></i>
+                    <span>Checkout via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notifikasi -->
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-5 py-3 rounded-xl shadow-lg transform translate-y-20 opacity-0 transition-all duration-300 z-50 flex items-center space-x-2">
+        <i class="fas fa-check-circle text-emerald-400"></i>
+        <span id="toast-message">Produk ditambahkan ke keranjang</span>
+    </div>
+
+    <script>
+        // Data Produk (Silakan ubah sesuai produk jualan Anda)
+        const products = [
+            {
+                id: 1,
+                name: "Smartwatch Sport Pro X",
+                category: "Elektronik",
+                price: 450000,
+                image: "https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=500&q=80",
+                desc: "Tahan air IP68, monitor detak jantung, baterai 14 hari."
+            },
+            {
+                id: 2,
+                name: "Headphone Wireless ANC",
+                category: "Elektronik",
+                price: 625000,
+                image: "https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=500&q=80",
+                desc: "Active Noise Cancelling dengan bass mendalam & jernih."
+            },
+            {
+                id: 3,
+                name: "Sneakers Urban Casual",
+                category: "Fashion",
+                price: 349000,
+                image: "https://images.unsplash.com/photo-1542291026-7eec264c27ff?auto=format&fit=crop&w=500&q=80",
+                desc: "Sol empuk dan ringan, cocok untuk aktivitas harian."
+            },
+            {
+                id: 4,
+                name: "Tas Ransel Minimalis",
+                category: "Fashion",
+                price: 275000,
+                image: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?auto=format&fit=crop&w=500&q=80",
+                desc: "Bahan water-repellent dengan kompartemen laptop 15 inci."
+            },
+            {
+                id: 5,
+                name: "Kacamata Hitam Polarized",
+                category: "Aksesoris",
+                price: 185000,
+                image: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?auto=format&fit=crop&w=500&q=80",
+                desc: "Perlindungan UV400 dengan bingkai ringan dan kokoh."
+            },
+            {
+                id: 6,
+                name: "Tumbler Stainless 500ml",
+                category: "Aksesoris",
+                price: 120000,
+                image: "https://images.unsplash.com/photo-1602143407151-7111542de6e8?auto=format&fit=crop&w=500&q=80",
+                desc: "Menjaga suhu panas/dingin hingga 12 jam penuh."
+            },
+            {
+                id: 7,
+                name: "Keyboard Mekanikal RGB",
+                category: "Elektronik",
+                price: 520000,
+                image: "https://images.unsplash.com/photo-1595225476474-87563907a212?auto=format&fit=crop&w=500&q=80",
+                desc: "Switch tactile responsif dengan 18 mode lampu latar."
+            },
+            {
+                id: 8,
+                name: "Jaket Bomber Harrington",
+                category: "Fashion",
+                price: 390000,
+                image: "https://images.unsplash.com/photo-1591047139829-d91aecb6caea?auto=format&fit=crop&w=500&q=80",
+                desc: "Bahan katun drill premium, nyaman dipakai siang maupun malam."
+            }
+        ];
+
+        let cart = [];
+        let currentFilter = 'Semua';
+
+        // Format Rupiah
+        const formatRupiah = (number) => {
+            return new Intl.NumberFormat('id-ID', {
+                style: 'currency',
+                currency: 'IDR',
+                minimumFractionDigits: 0
+            }).format(number);
+        };
+
+        // Render Katalog Produk
+        function renderProducts() {
+            const grid = document.getElementById('product-grid');
+            const filtered = currentFilter === 'Semua' 
+                ? products 
+                : products.filter(p => p.category === currentFilter);
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-white rounded-2xl border border-gray-100 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col">
+                    <div class="aspect-square overflow-hidden bg-gray-100 relative">
+                        <img src="${product.image}" alt="${product.name}" class="w-full h-full object-cover hover:scale-105 transition duration-300">
+                        <span class="absolute top-3 left-3 bg-white/90 backdrop-blur-sm text-xs font-semibold px-2.5 py-1 rounded-md text-gray-700">
+                            ${product.category}
+                        </span>
+                    </div>
+                    <div class="p-5 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="font-bold text-gray-900 text-lg mb-1">${product.name}</h3>
+                            <p class="text-gray-500 text-xs mb-4 line-clamp-2">${product.desc}</p>
+                        </div>
+                        <div>
+                            <p class="text-emerald-600 font-bold text-lg mb-3">${formatRupiah(product.price)}</p>
+                            <button onclick="addToCart(${product.id})" class="w-full bg-gray-900 hover:bg-emerald-600 text-white font-medium py-2.5 rounded-xl transition flex items-center justify-center space-x-2 text-sm">
+                                <i class="fas fa-cart-plus"></i>
+                                <span>Tambah ke Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Filter Kategori
+        function filterProducts(category) {
+            currentFilter = category;
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                if (btn.innerText === category) {
+                    btn.classList.remove('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.add('bg-emerald-600', 'text-white');
+                } else {
+                    btn.classList.add('bg-white', 'text-gray-600', 'border', 'border-gray-200');
+                    btn.classList.remove('bg-emerald-600', 'text-white');
+                }
+            });
+            renderProducts();
+        }
+
+        // Tambah ke Keranjang
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const existingItem = cart.find(item => item.id === productId);
+
+            if (existingItem) {
+                existingItem.qty += 1;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+
+            updateCartUI();
+            showToast(`"${product.name}" masuk keranjang`);
+        }
+
+        // Ubah Kuantitas
+        function updateQty(productId, change) {
+            const itemIndex = cart.findIndex(item => item.id === productId);
+            if (itemIndex > -1) {
+                cart[itemIndex].qty += change;
+                if (cart[itemIndex].qty <= 0) {
+                    cart.splice(itemIndex, 1);
+                }
+            }
+            updateCartUI();
+        }
+
+        // Update Tampilan Keranjang
+        function updateCartUI() {
+            const cartCount = document.getElementById('cart-count');
+            const cartItems = document.getElementById('cart-items');
+            const cartTotal = document.getElementById('cart-total');
+
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            cartCount.innerText = totalQty;
+            cartTotal.innerText = formatRupiah(totalPrice);
+
+            if (cart.length === 0) {
+                cartItems.innerHTML = `
+                    <div class="text-center py-12 text-gray-400">
+                        <i class="fas fa-shopping-basket text-4xl mb-3"></i>
+                        <p>Keranjang belanja masih kosong</p>
+                    </div>
+                `;
+                return;
+            }
+
+            cartItems.innerHTML = cart.map(item => `
+                <div class="flex items-center space-x-4 bg-gray-50 p-3 rounded-xl border border-gray-100">
+                    <img src="${item.image}" alt="${item.name}" class="w-16 h-16 rounded-lg object-cover">
+                    <div class="flex-1">
+                        <h4 class="font-semibold text-gray-900 text-sm">${item.name}</h4>
+                        <p class="text-emerald-600 font-bold text-sm">${formatRupiah(item.price)}</p>
+                    </div>
+                    <div class="flex items-center space-x-2">
+                        <button onclick="updateQty(${item.id}, -1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100">-</button>
+                        <span class="text-sm font-semibold w-5 text-center">${item.qty}</span>
+                        <button onclick="updateQty(${item.id}, 1)" class="w-7 h-7 rounded-lg bg-white border border-gray-200 flex items-center justify-center text-gray-600 hover:bg-gray-100">+</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Buka / Tutup Keranjang
+        function toggleCart() {
+            const modal = document.getElementById('cart-modal');
+            modal.classList.toggle('hidden');
+            modal.classList.toggle('flex');
+        }
+
+        // Checkout WhatsApp
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                alert("Keranjang belanja Anda masih kosong!");
+                return;
+            }
+
+            const phoneNumber = "6281234567890"; // Ganti dengan nomor WhatsApp Anda
+            let message = "Halo NusantaraStore, saya ingin memesan:%0A%0A";
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `${index + 1}. ${item.name} (${item.qty}x) - ${formatRupiah(subtotal)}%0A`;
+            });
+
+            message += `%0A*Total Pembayaran: ${formatRupiah(total)}*%0A%0AMohon informasi ongkos kirim dan pembayaran. Terima kasih!`;
+
+            window.open(`https://wa.me/${phoneNumber}?text=${message}`, '_blank');
+        }
+
+        // Notifikasi Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            document.getElementById('toast-message').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2500);
+        }
+
+        // Inisialisasi awal
+        renderProducts();
+        updateCartUI();
+    </script>
+</body>
+</html>
